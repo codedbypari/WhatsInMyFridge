@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>What's in My Fridge?</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="header">
+    <a class="logo" href="#">🥑 What's in My Fridge?</a>
+    <p>Simple recipes from ingredients you already have.</p>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <span class="eyebrow">YOUR KITCHEN, YOUR RECIPES</span>
+      <h1>Let's make something <span>delicious.</span></h1>
+      <p>Tell us what's in your fridge and discover what you can cook.</p>
+    </section>
+
+    <section class="panel ingredients-panel">
+      <h2>🥕 What's in your fridge?</h2>
+      <p class="muted">Add ingredients one at a time.</p>
+
+      <div class="ingredient-input-row">
+        <input id="ingredientInput" type="text" placeholder="e.g. tomato, potato, onion">
+        <button id="addIngredientBtn" class="primary-btn" type="button">Add ingredient</button>
+      </div>
+
+      <div id="ingredientList" class="ingredient-list">
+        <p class="empty-hint">Your ingredients will appear here.</p>
+      </div>
+      <p class="ingredient-count"><span id="ingredientCount">0</span> ingredients added</p>
+
+      <div class="filter-row">
+        <label>
+          Diet
+          <select id="dietFilter">
+            <option value="all">All diets</option>
+            <option value="vegetarian">Vegetarian</option>
+            <option value="vegan">Vegan</option>
+          </select>
+        </label>
+        <label>
+          Cooking time
+          <select id="timeFilter">
+            <option value="any">Any time</option>
+            <option value="15">15 minutes or less</option>
+            <option value="30">30 minutes or less</option>
+            <option value="60">60 minutes or less</option>
+          </select>
+        </label>
+      </div>
+
+      <button id="findRecipesBtn" class="primary-btn find-btn" type="button">Find my recipes ✨</button>
+    </section>
+
+    <section class="results-section">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">MADE WITH WHAT YOU HAVE</span>
+          <h2>Recipe ideas</h2>
+        </div>
+        <span id="resultCount" class="result-count">Explore our recipes</span>
+      </div>
+      <p id="message" class="message" aria-live="polite">Add some ingredients and click “Find my recipes”.</p>
+      <div id="recipeContainer" class="recipe-grid"></div>
+    </section>
+
+    <section class="favorites-section">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">SAVED FOR LATER</span>
+          <h2>❤️ Your favourites</h2>
+        </div>
+      </div>
+      <div id="favoritesContainer" class="recipe-grid"></div>
+    </section>
+  </main>
+
+  <div id="recipeModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-content">
+      <button id="closeModalBtn" class="close-btn" type="button" aria-label="Close recipe details">×</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <footer>
+    <p>Made with 🥑 and a little creativity.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
